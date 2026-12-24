@@ -3,27 +3,41 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1a1c32" />
   <title>Space Travel - Marketing</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="wrap">
-    <h1>Space Travel</h1>
-    <nav class="nav">
-      <a href="index.html">Ana Sayfa</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </nav>
+  <nav class="nav">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="support.html">Support</a>
+    <a href="marketing.html" aria-current="page">Marketing</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
 
-    <section class="card">
-      <p>Space Travel, web tabanlı oyunu iOS üzerinde hızlı bir şekilde açmanı sağlayan bir deneyim sunar.</p>
-      <h2>Öne Çıkanlar</h2>
-      <ul>
-        <li>Tek dokunuşla oyuna erişim</li>
-        <li>Mobil için optimize edilmiş görüntüleme</li>
-        <li>Sade ve hızlı arayüz</li>
-      </ul>
-    </section>
+  <main class="wrap wide">
+    <div class="window">
+      <picture>
+        <source media="(max-width: 600px)" srcset="images/route-narrow.webp" width="1050" height="672" />
+        <img src="images/route-wide.webp" alt="" width="1680" height="600" />
+      </picture>
+    </div>
+
+    <div class="columns">
+      <header>
+        <h1><img src="images/wordmark.webp" alt="Space Travel" width="240" height="137" /></h1>
+        <p>Space Travel, web tabanlı oyunu iOS üzerinde hızlı bir şekilde açmanı sağlayan bir deneyim sunar.</p>
+      </header>
+      <section>
+        <h2>Öne Çıkanlar</h2>
+        <ul class="stars">
+          <li>Tek dokunuşla oyuna erişim</li>
+          <li>Mobil için optimize edilmiş görüntüleme</li>
+          <li>Sade ve hızlı arayüz</li>
+        </ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>

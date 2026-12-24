@@ -1,55 +1,174 @@
+/*
+  The pages share the app's look: the ship's hull, with portholes looking out into space.
+  Colours and shapes match "Space Travel/Theme.swift"; the pictures are the app's own drawings.
+*/
 :root {
-  --bg: #0a0f1a;
-  --card: #121a2a;
-  --text: #e7eefc;
-  --muted: #9cb0d8;
-  --accent: #4ea1ff;
-  --border: #223252;
+  color-scheme: dark;
+  --hull-lit: #343a5e;
+  --hull: #262a45;
+  --hull-shade: #1a1c32;
+  --plate: #1e2038;
+  --ice: #e1f5fe;
+  --ice-soft: rgb(225 245 254 / 0.8);
+  --hairline: rgb(225 245 254 / 0.14);
+  --gold: #f6c254;
+  /* Lit from above, like every rim in the app. */
+  --rim: linear-gradient(#5e648a, #434969 22%, #343954 50%, #1f2238);
+  --rounded: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
+
+html {
+  background: var(--hull-shade);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: var(--text);
-  background: radial-gradient(circle at top, #16233f 0%, var(--bg) 60%);
-  line-height: 1.6;
+  min-height: 100vh;
+  background: linear-gradient(var(--hull-lit), var(--hull) 40%, var(--hull-shade));
+  color: var(--ice-soft);
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.wrap {
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 32px 16px 56px;
-}
-
-h1 { margin: 0 0 8px; font-size: 2rem; }
-h2 { margin-top: 28px; font-size: 1.2rem; }
-p, li { color: var(--muted); }
-
-.card {
-  background: color-mix(in srgb, var(--card) 88%, black);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-}
-
+/* The app's tab bar, at the top of the page. */
 .nav {
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
-  margin: 12px 0 22px;
+  justify-content: center;
+  gap: 0 clamp(16px, 5vw, 36px);
+  padding: 0 16px;
+  background: var(--hull-shade);
+  border-bottom: 1px solid var(--hairline);
+  font: 600 0.9375rem/1.25 var(--rounded);
 }
 
-.nav a, .btn {
-  display: inline-block;
+.nav a {
+  padding: 17px 0;
+  color: var(--ice-soft);
   text-decoration: none;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  background: #0f1727;
 }
 
-.nav a:hover, .btn:hover { border-color: var(--accent); color: #fff; }
-a { color: var(--accent); }
-.small { font-size: .9rem; color: var(--muted); }
+.nav a:hover { color: #fff; }
+.nav a[aria-current] { color: var(--gold); }
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(36px, 8vw, 56px) 20px 96px;
+}
+
+.wrap.wide { max-width: 920px; }
+
+h1, h2 {
+  color: var(--ice);
+  font-family: var(--rounded);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { margin: 0; font-size: clamp(2rem, 8vw, 2.625rem); font-weight: 800; }
+h2 { margin: 40px 0 8px; font-size: 1.375rem; font-weight: 700; }
+h1 img { display: block; }
+
+p { margin: 0 0 16px; text-wrap: pretty; }
+strong { color: var(--ice); font-weight: 600; }
+li::marker { color: var(--gold); }
+
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: #ffdc93; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+
+code { color: var(--gold); font: 0.9375rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.small { font-size: 0.9375rem; opacity: 0.85; }
+
+/* A porthole beside the page's name, as next to the rules in the app. */
+.title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.title img { flex: none; width: 88px; height: 88px; }
+
+/* The astronaut over the logo, as on the launch screen. */
+.emblem {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.emblem h1 { margin: 24px 0 20px; }
+.emblem p { margin: 0 0 4px; }
+
+/* A wide window in the hull. */
+.window {
+  position: relative;
+  padding: 9px;
+  border-radius: 42px;
+  background: var(--rim);
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 33px;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 33px;
+  box-shadow: inset 0 7px 10px -2px rgb(11 12 30 / 0.7);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 40px 56px;
+  margin-top: 40px;
+}
+
+.columns h2 { margin-top: 0; }
+.columns h1 { margin-bottom: 20px; }
+
+.stars { margin: 16px 0 0; padding: 0; list-style: none; }
+
+.stars li {
+  margin-bottom: 16px;
+  padding: 1px 0 1px 44px;
+  background: url("images/star.webp") 0 0 / 28px no-repeat;
+  color: var(--ice);
+}
+
+/* The builder's plate from the app's Hakkında screen. */
+.card {
+  margin: 24px 0;
+  padding: 6px clamp(18px, 5vw, 24px);
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background:
+    linear-gradient(var(--plate), var(--plate)) padding-box,
+    var(--rim) border-box;
+}
+
+.card ul { margin: 0; padding: 0; list-style: none; }
+
+.card li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 16px 0;
+  font-size: 1rem;
+}
+
+.card li + li { border-top: 1px solid var(--hairline); }
+.card a { overflow-wrap: anywhere; }
