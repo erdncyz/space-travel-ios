@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -14,15 +15,41 @@
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Landing" translatesAutoresizingMaskIntoConstraints="NO" id="gP9-rY-AfH"/>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Emb-le-m01">
+                                <rect key="frame" x="74.666666666666671" y="232.33333333333334" width="243.66666666666663" height="387.33333333333326"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="Porthole" translatesAutoresizingMaskIntoConstraints="NO" id="Por-th-ole">
+                                        <rect key="frame" x="0.0" y="0.0" width="243.66666666666666" height="243.66666666666666"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="Por-th-ole" secondAttribute="height" multiplier="1:1" id="Por-sq-001"/>
+                                            <constraint firstAttribute="width" relation="lessThanOrEqual" constant="320" id="Por-mx-002"/>
+                                        </constraints>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="Wordmark" translatesAutoresizingMaskIntoConstraints="NO" id="Wor-dm-ark">
+                                        <rect key="frame" x="20.666666666666657" y="271.66666666666669" width="202.33333333333334" height="115.66666666666669"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="Wor-dm-ark" secondAttribute="height" multiplier="1167:667" id="Wor-as-001"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Por-th-ole" firstAttribute="top" secondItem="Emb-le-m01" secondAttribute="top" id="Emb-pt-001"/>
+                                    <constraint firstItem="Por-th-ole" firstAttribute="leading" secondItem="Emb-le-m01" secondAttribute="leading" id="Emb-pl-002"/>
+                                    <constraint firstAttribute="trailing" secondItem="Por-th-ole" secondAttribute="trailing" id="Emb-pr-003"/>
+                                    <constraint firstItem="Wor-dm-ark" firstAttribute="top" secondItem="Por-th-ole" secondAttribute="bottom" constant="28" id="Emb-wt-004"/>
+                                    <constraint firstItem="Wor-dm-ark" firstAttribute="centerX" secondItem="Emb-le-m01" secondAttribute="centerX" id="Emb-wx-005"/>
+                                    <constraint firstItem="Wor-dm-ark" firstAttribute="width" secondItem="Por-th-ole" secondAttribute="width" multiplier="0.83" id="Emb-ww-006"/>
+                                    <constraint firstAttribute="bottom" secondItem="Wor-dm-ark" secondAttribute="bottom" id="Emb-wb-007"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
-                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" name="Hull"/>
                         <constraints>
-                            <constraint firstItem="gP9-rY-AfH" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="3gD-Bz-HM0"/>
-                            <constraint firstAttribute="trailing" secondItem="gP9-rY-AfH" secondAttribute="trailing" id="Ngr-Fp-ptf"/>
-                            <constraint firstItem="gP9-rY-AfH" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="kFg-mh-K1H"/>
-                            <constraint firstAttribute="bottom" secondItem="gP9-rY-AfH" secondAttribute="bottom" id="m3G-M5-V1Y"/>
+                            <constraint firstItem="Emb-le-m01" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Vie-cx-001"/>
+                            <constraint firstItem="Emb-le-m01" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="Vie-cy-002"/>
+                            <constraint firstItem="Por-th-ole" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" multiplier="0.62" priority="750" id="Vie-pw-003"/>
+                            <constraint firstItem="Por-th-ole" firstAttribute="height" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="height" multiplier="0.4" id="Vie-ph-004"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -32,6 +59,10 @@
         </scene>
     </scenes>
     <resources>
-        <image name="Landing" width="890" height="862"/>
+        <image name="Porthole" width="320" height="320"/>
+        <image name="Wordmark" width="389" height="222.33332824707031"/>
+        <namedColor name="Hull">
+            <color red="0.14900000393390656" green="0.16500000655651093" blue="0.27099999785423279" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
     </resources>
 </document>
