@@ -1,0 +1,8 @@
+{
+  "description": "Space Travel, refleks ve rota yönetimini birleştiren hızlı tempolu bir uzay oyunudur. Küçük Prens’i parmağınla yönlendir, yıldızları topla, tehlikelerden kaç ve her bölümün Işık Yılı hedefine ulaş.\n\nNASIL OYNANIR\n• Parmağını ekranda kaydır; Küçük Prens peşinden gelir.\n• Topladığın her yıldız +1 Işık Yılı kazandırır.\n• İlk bölümün hedefi 15 Işık Yılı. Sonraki her bölümde hedef 15 artar.\n\nKALKANINI KAP\nTurkuaz halkalı gezegene dokunursan bir kalkan kazanırsın. Kalkanın varken bir engele çarparsan kalkan kırılır ama sen yoluna devam edersin. Kalkanın yoksa ışığın söner ve yolculuk baştan başlar.\n\nTEHLİKELER ARTIYOR\nİlk bölümlerde süzülen aylardan kaçarsın. 4. bölümde UFO’lar, 5. bölümde uzaylılar da yoluna çıkar.\n\nSKOR TABLOSU\nBir oyuncu adı seç, en iyi skorunla tabloda yerini al. Üyelik gerekmez. Seçtiğin ad ve en iyi skorun tabloda diğer oyunculara görünür.\n\nOynamak için internet bağlantısı gerekir.",
+  "keywords": "space travel,uzay oyunu,küçük prens,yıldız toplama,arcade,refleks,macera,ufo,uzaylı,gezegen",
+  "marketingUrl": "https://erdncyz.github.io/space-travel-ios/marketing.html",
+  "supportUrl": "https://erdncyz.github.io/space-travel-ios/support.html",
+  "promotionalText": "Yıldızları topla, aylardan ve uzaylılardan kaç, her bölümde Işık Yılı hedefine ulaş. En iyi skorunla tabloda yerini al!",
+  "whatsNew": "• Nasıl Oynanır sayfası yenilendi: kurallar artık resimli.\n• Yeni simge ve açılış ekranı.\n• Oyuna ulaşılamazsa nedenini görüyor, tek dokunuşla yeniden deneyebiliyorsun.\n• Hakkında sayfası ve menü yeni görünümüne kavuştu."
+}
